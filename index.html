@@ -1,0 +1,131 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Yumekae District</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Montserrat:wght@300;400;500&family=Noto+Serif+JP:wght@300;400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="announcement-bar">
+    <span>ENVÍOS A TODO EL PAÍS</span>
+    <span class="announcement-separator">·</span>
+    <span>CAMBIOS Y DEVOLUCIONES</span>
+  </div>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <button class="menu-button" aria-label="Abrir menú"><span></span><span></span><span></span></button>
+
+      <a class="brand" href="#" aria-label="Yumekae District inicio">
+        <span class="brand-name">YUMEKAE</span>
+        <span class="brand-sub"><i></i>DISTRICT<i></i></span>
+      </a>
+
+      <nav class="header-actions" aria-label="Acciones">
+        <button aria-label="Buscar">
+          <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"></circle><path d="m16 16 5 5"></path></svg>
+        </button>
+        <button aria-label="Cuenta">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="7.5" r="3.5"></circle><path d="M5 20c.6-4.2 3-6.5 7-6.5s6.4 2.3 7 6.5"></path></svg>
+        </button>
+        <button aria-label="Carrito" class="cart">
+          <svg viewBox="0 0 24 24"><path d="M3 4h2l2.2 11h10.7l2-8H6"></path><circle cx="9" cy="20" r="1"></circle><circle cx="17" cy="20" r="1"></circle></svg>
+          <span>0</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">WEAR YOUR WORLD</p>
+        <h1>YUMEKAE</h1>
+        <p class="district">DISTRICT</p>
+        <p class="jp">夢を追え</p>
+        <a class="outline-button" href="#collection">EXPLORAR COLECCIÓN <span>→</span></a>
+      </div>
+    </section>
+
+    <section class="collection" id="collection">
+      <div class="section-heading"><span></span><h2>NEW ARRIVALS</h2><span></span></div>
+      <div class="carousel" aria-label="Modelos nuevos">
+        <button class="carousel-arrow carousel-previous" type="button" aria-label="Modelos anteriores"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"></path></svg></button>
+        <div class="product-grid" id="model-carousel">
+        <article class="product-card">
+          <div class="product-image product-one" role="img" aria-label="Remera Samurai Soul, frente y espalda"></div>
+          <h3>SAMURAI SOUL</h3>
+          <p>$ 32.990</p>
+        </article>
+        <article class="product-card">
+          <div class="product-image product-two" role="img" aria-label="Remera Kitsune Spirit, frente y espalda"></div>
+          <h3>KITSUNE SPIRIT</h3>
+          <p>$ 32.990</p>
+        </article>
+        <article class="product-card">
+          <div class="product-image product-three" role="img" aria-label="Remera Dragon Blood, frente y espalda"></div>
+          <h3>DRAGON BLOOD</h3>
+          <p>$ 32.990</p>
+        </article>
+        <article class="product-card">
+          <div class="product-image product-four" role="img" aria-label="Remera Neko Legend, frente y espalda"></div>
+          <h3>NEKO LEGEND</h3>
+          <p>$ 32.990</p>
+        </article>
+        </div>
+        <button class="carousel-arrow carousel-next" type="button" aria-label="Modelos siguientes"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg></button>
+      </div>
+      <div class="benefits">
+        <div class="benefit">
+          <svg viewBox="0 0 48 48"><path d="M5 12h25v22H12l-7-7V12Z"></path><path d="M30 18h8l5 7v9H30z"></path><circle cx="15" cy="36" r="4"></circle><circle cx="37" cy="36" r="4"></circle></svg>
+          <p><strong>ENVÍOS</strong><span>A TODO EL PAÍS</span></p>
+        </div>
+        <div class="benefit">
+          <svg viewBox="0 0 48 48"><path d="M24 5 39 11v10c0 10-6 17-15 21C15 38 9 31 9 21V11l15-6Z"></path><path d="m17 24 5 5 10-11"></path></svg>
+          <p><strong>COMPRA</strong><span>SEGURA</span></p>
+        </div>
+        <div class="benefit">
+          <svg viewBox="0 0 48 48"><rect x="5" y="10" width="38" height="28" rx="3"></rect><path d="M5 19h38M10 29h9M10 33h6"></path></svg>
+          <p><strong>MEDIOS</strong><span>DE PAGO</span></p>
+        </div>
+        <div class="benefit">
+          <svg viewBox="0 0 48 48"><path d="M9 24v-4a15 15 0 0 1 30 0v4M9 24h7v12H9zM39 24h-7v12h7z"></path><path d="M32 37c-2 5-7 6-12 5"></path></svg>
+          <p><strong>ATENCIÓN</strong><span>PERSONALIZADA</span></p>
+        </div>
+      </div>
+    </section>
+    <picture class="district-banner-picture">
+      <source media="(min-width: 901px)" srcset="assets/footer-escritorio.png">
+      <img class="district-banner" src="assets/footer.png" alt="Yumekae District, A Place of Your Own: cerezos en flor bajo una luna roja, con un torii y una pagoda">
+    </picture>
+  </main>
+
+  <footer>
+    <div class="socials">
+      <a href="#" aria-label="Instagram">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><circle class="icon-fill" cx="17.6" cy="6.8" r="1"></circle></svg>
+      </a>
+      <a href="#" aria-label="TikTok">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4v10.2a4.2 4.2 0 1 1-3.5-4.1"></path><path d="M14 4c.4 2.5 2 4 4.5 4.3"></path></svg>
+      </a>
+      <a href="#" aria-label="Discord">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6.5a15 15 0 0 1 12 0l2 11a14 14 0 0 1-4 2l-1-1.6a11 11 0 0 1-6 0L8 19.5a14 14 0 0 1-4-2l2-11Z"></path><path d="M9 12h.1M15 12h.1"></path></svg>
+      </a>
+      <a href="#" aria-label="YouTube">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 8.2a2.5 2.5 0 0 0-1.8-1.8C17.6 6 12 6 12 6s-5.6 0-7.2.4A2.5 2.5 0 0 0 3 8.2a25 25 0 0 0 0 7.6 2.5 2.5 0 0 0 1.8 1.8C6.4 18 12 18 12 18s5.6 0 7.2-.4a2.5 2.5 0 0 0 1.8-1.8 25 25 0 0 0 0-7.6Z"></path><path d="m10 9 5 3-5 3V9Z"></path></svg>
+      </a>
+    </div>
+    <div class="footer-mark">夢帰</div>
+  </footer>
+  <script>
+    const carousel = document.querySelector('#model-carousel');
+    document.querySelector('.carousel-previous').addEventListener('click', () => carousel.scrollBy({ left: -carousel.clientWidth * 0.8, behavior: 'smooth' }));
+    document.querySelector('.carousel-next').addEventListener('click', () => carousel.scrollBy({ left: carousel.clientWidth * 0.8, behavior: 'smooth' }));
+  </script>
+</body>
+</html>
+
+
