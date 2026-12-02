@@ -1,0 +1,103 @@
+﻿/* Tarjeta de producto */
+.product-card {
+  min-width: 0;
+  overflow: hidden;
+  text-align: center;
+  background: var(--color-ink);
+}
+
+.product-card__image {
+  width: 100%;
+  aspect-ratio: 1;
+  overflow: hidden;
+  background-color: var(--color-charcoal);
+  background-image: url("../../assets/yumekae-models.png");
+  background-repeat: no-repeat;
+  background-size: 200% 200%;
+}
+
+.product-card__image--samurai {
+  background-position: left top;
+}
+
+.product-card__image--kitsune {
+  background-position: right top;
+}
+
+.product-card__image--dragon {
+  background-position: left bottom;
+}
+
+.product-card__image--neko {
+  background-position: right bottom;
+}
+
+.product-card__title {
+  margin: 14px 0 6px;
+  color: var(--color-paper);
+  font-size: 20px;
+  font-weight: 400;
+  letter-spacing: 1.8px;
+}
+
+.product-card__price {
+  margin: 1px 0 9px;
+  color: var(--color-paper);
+  font-family: var(--font-display);
+  font-size: clamp(21px, 2.1vw, 29px);
+  font-weight: 600;
+  letter-spacing: .2px;
+  line-height: 1;
+}
+
+.product-card__info {
+  min-height: 34px;
+  padding: 0 13px;
+  border: 1px solid rgba(113, 60, 145, .8);
+  border-radius: var(--radius-small);
+  color: var(--color-paper);
+  background: transparent;
+  font: 500 12px var(--font-body);
+  letter-spacing: .8px;
+  cursor: pointer;
+  transition: background var(--transition-fast), border-color var(--transition-fast);
+}
+
+.product-card__info:hover {
+  border-color: var(--color-burgundy);
+  background: rgba(165, 45, 80, .18);
+}
+
+@media (max-width: 900px) {
+  .product-card__title {
+    font-size: 10px;
+  }
+}
+
+@media (max-width: 600px) {
+  .product-card__image {
+    border-radius: var(--radius-medium);
+  }
+
+  .product-card__title {
+    margin: 8px 0 4px;
+    font-size: clamp(8px, 2.8vw, 11px);
+    letter-spacing: .3px;
+  }
+
+  .product-card__price {
+    margin: 0 0 8px;
+    font-size: clamp(15px, 4.5vw, 19px);
+  }
+
+  .product-card__info {
+    width: 100%;
+    min-height: 38px;
+    padding-inline: 6px;
+    border-color: rgba(165, 45, 80, .55);
+    font-size: 10px;
+    letter-spacing: 0;
+  }
+}
+
+

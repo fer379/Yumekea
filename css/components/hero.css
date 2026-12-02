@@ -1,0 +1,176 @@
+﻿/* Hero */
+.hero {
+  position: relative;
+    height: 438px;
+    min-height: 420px;
+    overflow: hidden;
+    isolation: isolate;
+    border-bottom: 1px solid rgba(218, 210, 221, .15);
+    background: url("../../assets/hero.png") center / cover no-repeat;
+}
+
+.hero__content {
+  position: absolute;
+    z-index: 5;
+    top: 55%;
+    left: max(32px, calc((100% - var(--container-header)) / 2));
+    width: min(460px, calc(100% - 64px));
+    transform: translateY(-42%);
+}
+
+.hero__eyebrow {
+  margin: 0 0 8px 2px;
+    color: #d0c9d0;
+    font-size: 9px;
+    letter-spacing: 6px;
+}
+
+.hero__title {
+  margin: 0;
+    color: #f0e9ed;
+    font-family: var(--font-display);
+    font-size: clamp(62px, 8vw, 88px);
+    font-weight: 400;
+    line-height: .82;
+    letter-spacing: 4px;
+}
+
+.hero__district {
+  width: min(304px, 100%);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin: 13px 0 0;
+    color: #d1c9d2;
+    font-family: var(--font-display);
+    font-size: 14px;
+    letter-spacing: 12px;
+}
+
+.hero__district::before {
+  content: "";
+    width: min(52px, 17vw);
+    height: 1px;
+    background: rgba(220, 212, 221, .55);
+}
+
+.hero__district::after {
+  content: "";
+    width: min(52px, 17vw);
+    height: 1px;
+    background: rgba(220, 212, 221, .55);
+}
+
+.hero__japanese {
+  margin: 17px 0 25px;
+    color: #e1dade;
+    font-family: var(--font-japanese);
+    font-size: 17px;
+    font-weight: 300;
+}
+
+.hero__cta {
+  min-width: 180px;
+    height: 44px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 0 15px 0 18px;
+    border: 1px solid rgba(218, 209, 220, .68);
+    color: #e6e1e6;
+    background: rgba(4, 4, 6, .12);
+    font-size: 8px;
+    letter-spacing: 1.6px;
+    text-decoration: none;
+    transition: background var(--transition-fast), border-color var(--transition-fast);
+}
+
+.hero__cta span {
+  font-size: 14px;
+}
+
+.hero__cta:hover {
+  border-color: var(--color-violet);
+    background: rgba(113, 60, 145, .2);
+}
+
+@media (min-width: 1440px) {
+.hero {
+  height: min(54vw, 620px);
+}
+}
+
+@media (min-width: 901px) {
+.hero {
+  height: clamp(520px, 42vw, 680px);
+}
+
+.hero__content {
+  left: max(3%, calc((100% - 1700px) / 2));
+}
+
+.hero__title {
+  font-size: clamp(88px, 8.5vw, 110px);
+}
+
+.hero__eyebrow {
+  font-size: 10px;
+}
+
+.hero__district {
+  font-size: 16px;
+}
+
+.hero__japanese {
+  font-size: 19px;
+}
+
+.hero__cta {
+  height: 48px; font-size: 9px;
+}
+}
+
+@media (max-width: 900px) {
+.hero {
+  height: 430px;
+}
+
+.hero__content {
+  left: 34px;
+}
+}
+
+@media (max-width: 600px) {
+.hero {
+  height: 360px;
+      min-height: 360px;
+      background-position: 72% top;
+      background-size: auto 125%;
+}
+
+.hero__content {
+  top: 105px;
+      left: 22px;
+      width: calc(100% - 44px);
+      transform: none;
+}
+
+.hero__eyebrow {
+  font-size: 8px; letter-spacing: 4px;
+}
+
+.hero__title {
+  font-size: clamp(52px, 15vw, 72px); letter-spacing: 2px;
+}
+
+.hero__district {
+  margin-top: 10px; font-size: 12px; letter-spacing: 9px;
+}
+
+.hero__japanese {
+  margin: 16px 0 20px; font-size: 16px;
+}
+}
+
+

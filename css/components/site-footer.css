@@ -1,0 +1,79 @@
+﻿/* Pie de pagina */
+.site-footer {
+  min-height: 74px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 max(32px, calc((100% - var(--container-footer)) / 2));
+    border-top: 1px solid rgba(200, 190, 204, .08);
+    background: var(--color-ink);
+}
+
+.site-footer__socials {
+  display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.site-footer__social-link {
+  width: 30px;
+    height: 30px;
+    display: grid;
+    place-items: center;
+    color: #d8d2da;
+    opacity: .86;
+    transition: opacity var(--transition-fast);
+}
+
+.site-footer__social-link:hover {
+  opacity: 1;
+}
+
+.site-footer__social-icon {
+  width: 30px;
+    height: 30px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.site-footer__icon-fill {
+  fill: currentColor; stroke: none;
+}
+
+.site-footer__mark {
+  color: #e4dce4;
+    font-family: var(--font-japanese);
+    font-size: 30px;
+    letter-spacing: 10px;
+}
+
+@media (min-width: 901px) {
+.site-footer {
+  padding-inline: max(3%, calc((100% - 1700px) / 2));
+}
+}
+
+@media (max-width: 900px) {
+.site-footer {
+  padding-inline: 34px;
+}
+}
+
+@media (max-width: 600px) {
+.site-footer {
+  min-height: 70px; padding-inline: 21px;
+}
+
+.site-footer__socials {
+  gap: 8px;
+}
+
+.site-footer__mark {
+  font-size: 16px; letter-spacing: 7px;
+}
+}
+
+

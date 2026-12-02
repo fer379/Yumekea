@@ -1,0 +1,23 @@
+/* Banner */
+.campaign-banner {
+  display: block; width: 100%;
+}
+
+.campaign-banner__image {
+  position: static;
+    display: block;
+    width: 100%;
+    height: clamp(120px, 18.75vw, 256px);
+    object-fit: cover;
+    object-position: center 37%;
+    border-top: 1px solid rgba(217, 204, 221, .12);
+    background: var(--color-ink);
+}
+
+@media (min-width: 901px) {
+.campaign-banner__image {
+  width: 100%;
+      height: auto;
+      object-fit: contain;
+}
+}

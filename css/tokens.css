@@ -1,0 +1,39 @@
+﻿:root {
+  color-scheme: dark;
+
+  /* Marca */
+  --color-ink: #080808;
+  --color-surface: #0b090d;
+  --color-charcoal: #161218;
+  --color-paper: #E9E4E8;
+  --color-muted: #B9AFC0;
+  --color-violet: #713C91;
+  --color-burgundy: #A52D50;
+  --color-pink: #E875AB;
+  --color-rule: rgba(233, 228, 232, .2);
+  --color-success: #8bba8d;
+
+  /* Tipografias */
+  --font-display: "Cormorant Garamond", Georgia, serif;
+  --font-body: "Montserrat", Arial, sans-serif;
+  --font-japanese: "Noto Serif JP", serif;
+
+  /* Escala de espaciado */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+
+  /* Contenedores, radios y transiciones */
+  --container-header: 1180px;
+  --container-content: 1360px;
+  --container-footer: 1120px;
+  --radius-small: 5px;
+  --radius-medium: 12px;
+  --radius-large: 18px;
+  --transition-fast: 200ms ease;
+}
+
+
