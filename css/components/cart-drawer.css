@@ -1,0 +1,287 @@
+/* Carrito: base Mobile First, panel de pantalla completa en móvil */
+.site-header__cart {
+  position: fixed;
+  z-index: 20;
+  top: 8px;
+  right: 16px;
+  display: grid;
+  grid-template-columns: 22px auto;
+  align-items: center;
+  gap: 5px;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 8px;
+  border: 1px solid rgba(233, 228, 232, .35);
+  border-radius: var(--radius-small);
+  color: var(--color-paper);
+  background: rgba(8, 8, 8, .58);
+  cursor: pointer;
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+}
+
+.site-header__cart svg {
+  width: 21px;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.35;
+}
+
+.site-header__cart-count {
+  min-width: 14px;
+  color: var(--color-paper);
+  font: 500 11px var(--font-body);
+  text-align: center;
+}
+
+.cart-is-open { position: fixed; top: var(--cart-scroll-lock-top, 0); width: 100%; overflow: hidden; }
+
+.cart-drawer {
+  position: fixed;
+  z-index: 100;
+  inset: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: visibility 0s linear var(--cart-transition);
+}
+
+.cart-drawer--open {
+  visibility: visible;
+  pointer-events: auto;
+  transition-delay: 0s;
+}
+
+.cart-drawer__overlay {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  opacity: 0;
+  background: rgba(0, 0, 0, .72);
+  -webkit-backdrop-filter: blur(0);
+  backdrop-filter: blur(0);
+  transition: opacity var(--cart-transition), backdrop-filter var(--cart-transition);
+}
+
+.cart-drawer--open .cart-drawer__overlay {
+  opacity: 1;
+  -webkit-backdrop-filter: blur(5px);
+  backdrop-filter: blur(5px);
+}
+
+.cart-drawer__panel {
+  position: absolute;
+  top: 0;
+  right: 0;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+  color: var(--cart-text);
+  background:
+    radial-gradient(ellipse at 100% 0, rgba(128, 0, 32, .12), transparent 42%),
+    var(--cart-background);
+  box-shadow: var(--cart-shadow);
+  transform: translateX(100%);
+  transition: transform var(--cart-transition);
+  outline: none;
+}
+
+.cart-drawer--open .cart-drawer__panel { transform: translateX(0); }
+
+.cart-drawer__header {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 76px;
+  padding: max(12px, env(safe-area-inset-top)) 18px 12px;
+  border-bottom: 1px solid var(--cart-burgundy);
+  background: rgba(8, 6, 8, .96);
+}
+
+.cart-drawer__announcement {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  clip-path: inset(50%);
+}
+
+.cart-drawer__brand {
+  color: var(--cart-muted);
+  font: 500 8px/1.3 var(--font-body);
+  letter-spacing: 2.2px;
+}
+
+.cart-drawer__title {
+  margin: 4px 0 0;
+  color: var(--cart-text);
+  font: 500 25px/1.05 "Noto Serif JP", var(--font-display), serif;
+}
+
+.cart-drawer__title span {
+  color: var(--cart-muted);
+  font: 400 14px var(--font-body);
+}
+
+.cart-drawer__close {
+  display: grid;
+  width: 44px;
+  height: 44px;
+  flex: 0 0 44px;
+  padding: 0;
+  place-items: center;
+  border: 1px solid var(--cart-border);
+  border-radius: 50%;
+  color: var(--cart-text);
+  background: transparent;
+  font: 300 28px/1 var(--font-body);
+  cursor: pointer;
+}
+
+.cart-drawer__body {
+  min-height: 0;
+  padding: 0 18px 16px;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-color: var(--cart-border) transparent;
+}
+
+.cart-drawer__items { display: grid; }
+
+.cart-drawer__empty {
+  display: grid;
+  min-height: 190px;
+  padding: 28px 16px;
+  place-content: center;
+  justify-items: center;
+  border-bottom: 1px solid var(--cart-border);
+  color: var(--cart-muted);
+  text-align: center;
+}
+
+.cart-drawer__empty > span {
+  color: rgba(196, 0, 57, .58);
+  font: 400 34px/1 "Noto Serif JP", serif;
+}
+
+.cart-drawer__empty p { max-width: 250px; margin: 12px 0; font: 400 12px/1.6 var(--font-body); }
+.cart-drawer__empty button { min-height: 44px; padding: 0 14px; border: 1px solid var(--cart-border); border-radius: 4px; color: var(--cart-text); background: transparent; font: 500 11px var(--font-body); }
+
+.cart-item {
+  display: grid;
+  grid-template-columns: minmax(88px, 28%) minmax(0, 1fr);
+  gap: 13px;
+  padding: 16px 0;
+  border-bottom: 1px solid var(--cart-border);
+}
+
+.cart-item__image {
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  align-self: start;
+  border: 1px solid rgba(57, 36, 61, .8);
+  border-radius: 4px;
+  background-color: #161218;
+  background-image: url("../../assets/yumekae-models.png");
+  background-repeat: no-repeat;
+  background-size: 200% 200%;
+}
+
+.cart-item__image--samurai { background-position: left top; }
+.cart-item__image--kitsune { background-position: right top; }
+.cart-item__image--dragon { background-position: left bottom; }
+.cart-item__image--neko { background-position: right bottom; }
+.cart-item__details { min-width: 0; }
+.cart-item__topline, .cart-item__bottomline { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
+.cart-item__name { margin: 2px 0 5px; color: var(--cart-text); font: 500 16px/1.15 "Noto Serif JP", var(--font-display), serif; }
+.cart-item__remove { display: grid; width: 44px; height: 44px; flex: 0 0 44px; margin: -9px -10px 0 0; padding: 0; place-items: center; border: 0; color: var(--cart-muted); background: transparent; font: 300 25px var(--font-body); cursor: pointer; }
+.cart-item__variant { margin: 0 0 9px; color: var(--cart-muted); font: 400 10px var(--font-body); letter-spacing: .3px; }
+.cart-item__variant span { padding: 0 4px; color: var(--cart-accent); }
+.cart-item__unit-price { margin: 0 0 11px; color: var(--cart-text); font: 500 13px var(--font-body); }
+.cart-item__unit-price span { color: var(--cart-muted); font-size: 9px; }
+.cart-item__bottomline { align-items: center; }
+.cart-item__quantity { display: flex; min-height: 40px; align-items: center; border: 1px solid var(--cart-border); border-radius: 4px; }
+.cart-item__quantity button { width: 40px; height: 40px; padding: 0; border: 0; color: var(--cart-text); background: transparent; font: 400 18px var(--font-body); cursor: pointer; }
+.cart-item__quantity button:disabled { color: #655b65; cursor: default; }
+.cart-item__quantity span { min-width: 28px; color: var(--cart-text); font: 500 12px var(--font-body); text-align: center; }
+.cart-item__subtotal { color: var(--cart-text); font: 500 13px var(--font-body); text-align: right; }
+
+.cart-drawer__coupon, .cart-drawer__shipping { margin-top: 16px; padding: 13px 14px; border: 1px solid var(--cart-border); border-radius: 5px; background: rgba(16, 11, 18, .72); }
+.cart-drawer__coupon-heading { display: flex; align-items: center; gap: 9px; color: #766c77; font: 500 11px var(--font-body); }
+.cart-drawer__coupon-heading span { color: #625363; font-size: 20px; }
+.cart-drawer__coupon-controls { display: grid; grid-template-columns: 1fr auto; gap: 8px; margin-top: 10px; }
+.cart-drawer__coupon-controls input, .cart-drawer__coupon-controls button { min-height: 42px; border: 1px solid #2c202f; border-radius: 4px; color: #756b77; background: #0b090d; font: 400 10px var(--font-body); }
+.cart-drawer__coupon-controls input { min-width: 0; padding: 0 10px; }
+.cart-drawer__coupon-controls input::placeholder { color: #756b77; opacity: 1; }
+.cart-drawer__coupon-controls button { min-width: 74px; padding: 0 12px; }
+.cart-drawer__shipping { display: flex; align-items: center; gap: 12px; margin-bottom: 2px; }
+.cart-drawer__shipping-icon { color: rgba(196, 0, 57, .56); font: 400 23px/1 var(--font-body); }
+.cart-drawer__shipping strong { color: var(--cart-text); font: 500 11px var(--font-body); }
+.cart-drawer__shipping p { margin: 4px 0 0; color: var(--cart-muted); font: 400 10px var(--font-body); }
+
+.cart-drawer__summary {
+  position: relative;
+  z-index: 1;
+  padding: 14px 18px max(12px, env(safe-area-inset-bottom));
+  border-top: 1px solid var(--cart-border);
+  background: rgba(8, 6, 8, .98);
+  box-shadow: 0 -12px 30px rgba(0, 0, 0, .24);
+}
+
+.cart-drawer__subtotal, .cart-drawer__total { display: flex; align-items: center; justify-content: space-between; gap: 12px; color: var(--cart-muted); font: 400 11px var(--font-body); }
+.cart-drawer__subtotal strong { color: var(--cart-text); font: 500 13px var(--font-body); }
+.cart-drawer__total { margin-top: 8px; color: var(--cart-text); font: 500 13px var(--font-body); }
+.cart-drawer__total strong { color: var(--cart-text); font: 500 22px/1 "Noto Serif JP", var(--font-display), serif; }
+.cart-drawer__shipping-note, .cart-drawer__checkout-note { margin: 6px 0 11px; color: var(--cart-muted); font: 400 9px/1.45 var(--font-body); }
+.cart-drawer__checkout { display: flex; width: 100%; min-height: 50px; align-items: center; justify-content: center; gap: 8px; border: 1px solid rgba(196, 0, 57, .35); border-radius: 4px; color: var(--cart-text); background: #32232a; font: 500 13px var(--font-body); cursor: not-allowed; }
+.cart-drawer__checkout:disabled { opacity: .66; }
+.cart-drawer__checkout-note { margin: 7px 0 0; color: #756b77; text-align: center; }
+
+/* Acción de compra y variante en la ficha existente */
+.product-dialog__variant-label { margin: 16px 0 8px; color: var(--color-muted); font: 400 11px var(--font-body); }
+.product-dialog__variant-label strong { margin-left: 4px; color: var(--color-paper); font-weight: 500; }
+.product-dialog__add { display: flex; width: 100%; min-height: 48px; align-items: center; justify-content: center; gap: 10px; border: 1px solid rgba(196, 0, 57, .75); border-radius: 5px; color: #F5EBDD; background: #800020; font: 500 12px var(--font-body); cursor: pointer; transition: background var(--transition-fast), border-color var(--transition-fast); }
+.product-dialog__add:hover { border-color: var(--cart-accent); background: var(--cart-accent); }
+.product-dialog__cart-feedback { min-height: 14px; margin: 6px 0 0; color: #e2a2b2; font: 400 9px/1.4 var(--font-body); }
+.product-dialog__size { cursor: pointer; }
+.product-dialog__size[aria-pressed="true"] { border-color: #C40039; background: #800020; }
+
+@media (min-width: 768px) {
+  .site-header__cart { top: 14px; right: clamp(24px, 5vw, 70px); }
+  .cart-drawer__panel { width: min(520px, 100%); }
+  .cart-drawer__header { min-height: 88px; padding-inline: 26px; }
+  .cart-drawer__body { padding-inline: 26px; }
+  .cart-drawer__summary { padding-inline: 26px; }
+  .cart-item { grid-template-columns: 112px minmax(0, 1fr); gap: 17px; }
+  .cart-item__name { font-size: 17px; }
+}
+
+@media (min-width: 1024px) {
+  .cart-drawer__panel { width: min(560px, 100%); }
+}
+
+@media (max-width: 380px) {
+  .cart-drawer__header { min-height: 68px; }
+  .cart-drawer__title { font-size: 22px; }
+  .cart-item { grid-template-columns: 82px minmax(0, 1fr); gap: 10px; }
+  .cart-item__name { font-size: 14px; }
+  .cart-drawer__body { padding-inline: 14px; }
+  .cart-drawer__summary { padding-inline: 14px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cart-drawer__panel, .cart-drawer__overlay { transition-duration: .01ms; }
+}

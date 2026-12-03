@@ -1,0 +1,91 @@
+/* Boceto cromático: pausas cálidas y suaves sin cambiar la composición de la tienda. */
+:root {
+  --color-rest-surface: #100d10;
+  --color-rest-card: #151116;
+  --color-rest-line: rgba(204, 174, 185, .2);
+  --color-rest-rose: #c9a8b2;
+  --color-rest-warm: #f0e5d8;
+}
+
+/* Fondo editorial apenas más claro para separar la colección del hero. */
+.product-section {
+  background:
+    radial-gradient(ellipse at 50% 0, rgba(133, 91, 112, .11), transparent 48%),
+    var(--color-rest-surface);
+}
+
+.product-section__rule,
+.product-section__rule:last-child {
+  background: var(--color-rest-line);
+}
+
+.product-section__title {
+  color: var(--color-rest-warm);
+}
+
+/* Marco cálido muy sutil que ordena visualmente cada producto. */
+.product-card {
+  padding: 8px 8px 12px;
+  border: 1px solid rgba(201, 168, 178, .14);
+  border-radius: 8px;
+  background: var(--color-rest-card);
+}
+
+.product-card__image {
+  border-radius: 5px;
+  background-color: #e7e3e3;
+}
+
+.product-card__title {
+  color: #eee4e5;
+}
+
+.product-card__price {
+  width: fit-content;
+  margin-inline: auto;
+  padding: 5px 10px 6px;
+  border: 1px solid rgba(201, 168, 178, .16);
+  border-radius: 999px;
+  color: var(--color-rest-warm);
+  background: rgba(201, 168, 178, .07);
+}
+
+.product-card__info {
+  border-color: rgba(201, 168, 178, .48);
+  color: #eee4e5;
+  background: rgba(128, 0, 32, .12);
+}
+
+.product-card__info:hover {
+  border-color: var(--color-rest-rose);
+  background: rgba(128, 0, 32, .25);
+}
+
+.hero__cta {
+  border-color: rgba(240, 229, 216, .58);
+}
+
+.hero__cta:hover {
+  border-color: var(--color-rest-warm);
+  background: rgba(240, 229, 216, .08);
+}
+
+/* Una base ciruela casi negra conserva el contraste de la imagen de campaña. */
+.site-footer {
+  background-color: #100d10;
+}
+
+@media (max-width: 600px) {
+  .product-card {
+    padding: 5px 5px 9px;
+    border-radius: 7px;
+  }
+
+  .product-card__image {
+    border-radius: 9px;
+  }
+
+  .product-card__price {
+    padding: 4px 7px 5px;
+  }
+}

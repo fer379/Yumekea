@@ -1,14 +1,19 @@
 ﻿/* Carrusel de productos: navegación y desplazamiento */
 .product-carousel {
-  position: relative;
+  --carousel-gap: 18px;
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr) 44px;
+  column-gap: 12px;
   width: min(var(--container-content), 100%);
   margin: 0 auto;
 }
 
 .product-carousel__track {
   display: flex;
-  gap: 18px;
+  gap: var(--carousel-gap);
   width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
   margin: 0 auto;
   padding: 0 2px 10px;
   overflow-x: auto;
@@ -22,18 +27,18 @@
 }
 
 .product-carousel__item {
-  flex: 0 0 calc((100% - 36px) / 3);
+  flex: 0 0 calc((100% - var(--carousel-gap) - var(--carousel-gap)) / 3);
   min-width: 0;
   scroll-snap-align: start;
 }
 
 .product-carousel__control {
-  position: absolute;
-  z-index: 2;
-  top: 43%;
+  position: static;
+  align-self: center;
+  justify-self: center;
   display: grid;
-  width: 38px;
-  height: 38px;
+  width: 44px;
+  height: 44px;
   padding: 0;
   place-items: center;
   border: 1px solid rgba(113, 60, 145, .72);
@@ -54,37 +59,56 @@
 }
 
 .product-carousel__control--previous {
-  left: -19px;
+  grid-column: 1;
+  grid-row: 1;
 }
 
 .product-carousel__control--next {
-  right: -19px;
+  grid-column: 3;
+  grid-row: 1;
+}
+
+.product-carousel__track {
+  grid-column: 2;
+  grid-row: 1;
 }
 
 @media (min-width: 901px) {
+  .product-carousel {
+    --carousel-gap: clamp(20px, 2.2vw, 38px);
+  }
+
   .product-carousel__track {
-    gap: clamp(20px, 2.2vw, 38px);
     margin-bottom: 22px;
   }
 }
 
 @media (max-width: 900px) {
+  .product-carousel {
+    --carousel-gap: 14px;
+  }
+
   .product-carousel__track {
-    gap: 14px;
+    gap: var(--carousel-gap);
   }
 
   .product-carousel__item {
-    flex-basis: calc((100% - 14px) / 2);
+    flex-basis: calc((100% - var(--carousel-gap)) / 2);
   }
 }
 
 @media (max-width: 600px) {
+  .product-carousel {
+    display: block;
+    --carousel-gap: 9px;
+  }
+
   .product-carousel__track {
-    gap: 9px;
+    gap: var(--carousel-gap);
   }
 
   .product-carousel__item {
-    flex-basis: calc((100% - 9px) / 2);
+    flex-basis: calc((100% - var(--carousel-gap)) / 2);
   }
 
   .product-carousel__control {
@@ -93,8 +117,12 @@
 }
 
 @media (max-width: 360px) {
+  .product-carousel {
+    --carousel-gap: 7px;
+  }
+
   .product-carousel__track {
-    column-gap: 7px;
+    gap: var(--carousel-gap);
   }
 }
 

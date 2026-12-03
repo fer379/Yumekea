@@ -13,6 +13,33 @@
   --color-rule: rgba(233, 228, 232, .2);
   --color-success: #8bba8d;
 
+  /* Carrito y futura capa comercial */
+  --cart-background: #080608;
+  --cart-surface: #100B12;
+  --cart-text: #F5EBDD;
+  --cart-muted: #A69DA6;
+  --cart-burgundy: #800020;
+  --cart-accent: #C40039;
+  --cart-border: #39243D;
+  --cart-shadow: 0 18px 60px rgba(0, 0, 0, .44);
+  --cart-transition: 280ms ease;
+
+  /* Product Quick View */
+  --dialog-background: #211D24;
+  --dialog-ambient: #302A32;
+  --dialog-surface: #383039;
+  --dialog-border: #796D78;
+  --dialog-decoration: #B47C8C;
+  --dialog-rose: #C45C7B;
+  --dialog-warm: #E8DFD5;
+  --dialog-marfil-secondary: #D8CBC1;
+  --dialog-text: #F5EBDD;
+  --dialog-dark-text: #211D24;
+  --dialog-secondary-text: #51434A;
+  --dialog-muted: #BFB1B5;
+  --dialog-burgundy: #800020;
+  --dialog-burgundy-hover: #9C163B;
+
   /* Tipografias */
   --font-display: "Cormorant Garamond", Georgia, serif;
   --font-body: "Montserrat", Arial, sans-serif;

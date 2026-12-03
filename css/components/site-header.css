@@ -50,7 +50,13 @@
 }
 
 .site-header__brand-subtitle {
-  font-size: 9px;
+  gap: 8px;
+  font-size: 20px;
+  letter-spacing: 6px;
+}
+
+.site-header__brand-subtitle i {
+  width: 32px;
 }
 }
 

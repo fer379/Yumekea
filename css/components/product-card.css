@@ -7,13 +7,18 @@
 }
 
 .product-card__image {
+  display: block;
   width: 100%;
   aspect-ratio: 1;
+  padding: 0;
   overflow: hidden;
+  border: 0;
+  appearance: none;
   background-color: var(--color-charcoal);
   background-image: url("../../assets/yumekae-models.png");
   background-repeat: no-repeat;
   background-size: 200% 200%;
+  cursor: pointer;
 }
 
 .product-card__image--samurai {
@@ -68,9 +73,17 @@
   background: rgba(165, 45, 80, .18);
 }
 
+@media (min-width: 901px) {
+  .product-card__info {
+    min-height: 37.4px;
+    padding-inline: 14.3px;
+    font-size: 13.2px;
+  }
+}
+
 @media (max-width: 900px) {
   .product-card__title {
-    font-size: 10px;
+    font-size: 20px;
   }
 }
 

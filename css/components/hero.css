@@ -6,7 +6,7 @@
     overflow: hidden;
     isolation: isolate;
     border-bottom: 1px solid rgba(218, 210, 221, .15);
-    background: url("../../assets/hero.png") center / cover no-repeat;
+    background: url("../../assets/hero.png") center top / cover no-repeat;
 }
 
 .hero__content {
@@ -95,15 +95,9 @@
     background: rgba(113, 60, 145, .2);
 }
 
-@media (min-width: 1440px) {
-.hero {
-  height: min(54vw, 620px);
-}
-}
-
 @media (min-width: 901px) {
 .hero {
-  height: clamp(520px, 42vw, 680px);
+  height: clamp(440px, 30vw, 540px);
 }
 
 .hero__content {
@@ -115,11 +109,11 @@
 }
 
 .hero__eyebrow {
-  font-size: 10px;
+  font-size: 15px;
 }
 
 .hero__district {
-  font-size: 16px;
+  font-size: 30px;
 }
 
 .hero__japanese {
@@ -127,7 +121,7 @@
 }
 
 .hero__cta {
-  height: 48px; font-size: 9px;
+  height: 48px; font-size: 12px;
 }
 }
 

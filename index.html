@@ -17,6 +17,10 @@
         <span class="site-header__brand-name">YUMEKAE</span>
         <span class="site-header__brand-subtitle"><i></i>DISTRICT<i></i></span>
       </a>
+      <button class="site-header__cart" type="button" data-cart-open aria-label="Abrir carrito, 0 unidades">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2l2.2 11.2a2 2 0 0 0 2 1.6h8.6a2 2 0 0 0 1.9-1.4L22 9H6M10 21h.01M18 21h.01"></path></svg>
+        <span class="site-header__cart-count" data-cart-count aria-live="polite">0</span>
+      </button>
 
   </header>
 
@@ -37,92 +41,158 @@
         <button class="product-carousel__control product-carousel__control--previous" type="button" aria-label="Modelos anteriores"><svg class="product-carousel__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"></path></svg></button>
         <div class="product-carousel__track" data-carousel-track>
         <article class="product-card product-carousel__item">
-          <div class="product-card__image product-card__image--samurai" role="img" aria-label="Remera Samurai Soul, frente y espalda"></div>
+          <button class="product-card__image product-card__image--samurai" type="button" data-product="samurai" aria-label="Ver detalles de Samurai Soul"></button>
           <h3 class="product-card__title">SAMURAI SOUL</h3>
-          <p class="product-card__price">$36.000</p>
+          <p class="product-card__price" data-product-price="samurai">$36.000</p>
           <button class="product-card__info" type="button" data-product="samurai">Ver detalles</button>
         </article>
         <article class="product-card product-carousel__item">
-          <div class="product-card__image product-card__image--kitsune" role="img" aria-label="Remera Kitsune Spirit, frente y espalda"></div>
+          <button class="product-card__image product-card__image--kitsune" type="button" data-product="kitsune" aria-label="Ver detalles de Kitsune Spirit"></button>
           <h3 class="product-card__title">KITSUNE SPIRIT</h3>
-          <p class="product-card__price">$36.000</p>
+          <p class="product-card__price" data-product-price="kitsune">$36.000</p>
           <button class="product-card__info" type="button" data-product="kitsune">Ver detalles</button>
         </article>
         <article class="product-card product-carousel__item">
-          <div class="product-card__image product-card__image--dragon" role="img" aria-label="Remera Dragon Blood, frente y espalda"></div>
+          <button class="product-card__image product-card__image--dragon" type="button" data-product="dragon" aria-label="Ver detalles de Dragon Blood"></button>
           <h3 class="product-card__title">DRAGON BLOOD</h3>
-          <p class="product-card__price">$36.000</p>
+          <p class="product-card__price" data-product-price="dragon">$36.000</p>
           <button class="product-card__info" type="button" data-product="dragon">Ver detalles</button>
         </article>
         <article class="product-card product-carousel__item">
-          <div class="product-card__image product-card__image--neko" role="img" aria-label="Remera Neko Legend, frente y espalda"></div>
+          <button class="product-card__image product-card__image--neko" type="button" data-product="neko" aria-label="Ver detalles de Neko Legend"></button>
           <h3 class="product-card__title">NEKO LEGEND</h3>
-          <p class="product-card__price">$36.000</p>
+          <p class="product-card__price" data-product-price="neko">$36.000</p>
           <button class="product-card__info" type="button" data-product="neko">Ver detalles</button>
         </article>
         </div>
         <button class="product-carousel__control product-carousel__control--next" type="button" aria-label="Modelos siguientes"><svg class="product-carousel__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg></button>
       </div>
     </section>
-    <picture class="campaign-banner">
-      <source media="(min-width: 901px)" srcset="assets/footer-escritorio.png">
-      <img class="campaign-banner__image" src="assets/footer.png" alt="Yumekae District, A Place of Your Own: cerezos en flor bajo una luna roja, con un torii y una pagoda">
-    </picture>
   </main>
 
   <dialog class="product-dialog" aria-labelledby="dialog-product-name">
     <div class="product-dialog__panel">
-      <div class="product-dialog__header">
+      <header class="product-dialog__header">
         <span class="product-dialog__brand-mark" aria-hidden="true">✿</span>
         <span class="product-dialog__brand-name">YUMEKAE DISTRICT</span>
         <span class="product-dialog__header-divider" aria-hidden="true"></span>
         <span class="product-dialog__header-label">VISTA RÁPIDA DEL PRODUCTO</span>
+        <button class="product-dialog__close" type="button" aria-label="Cerrar información">×</button>
+      </header>
+      <span class="product-dialog__decoration product-dialog__decoration--branch" aria-hidden="true">✿﹏✿﹏✿</span>
+      <span class="product-dialog__decoration product-dialog__decoration--waves" aria-hidden="true"></span>
+
+      <div class="product-dialog__scroll">
+        <section class="product-dialog__gallery" aria-label="Galería del producto">
+          <div class="product-dialog__image" role="img" aria-label="Diseño del producto"></div>
+          <p class="product-dialog__gallery-count" aria-label="Una imagen disponible">01 <span>/</span> 01</p>
+        </section>
+
+        <section class="product-dialog__details" aria-label="Información del producto">
+          <h2 id="dialog-product-name" class="product-dialog__title"></h2>
+          <p class="product-dialog__price" data-dialog-price>$36.000</p>
+
+          <div class="product-dialog__variant-group">
+            <span class="product-dialog__label">Talle</span>
+            <div class="product-dialog__sizes" data-size-options role="group" aria-label="Talles disponibles"></div>
+          </div>
+
+          <div class="product-dialog__size-guide">
+            <button class="product-dialog__size-guide-toggle" type="button" data-size-guide aria-expanded="false" aria-controls="size-guide-panel">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 16.5 16.5 3 21 7.5 7.5 21H3zM8 12l2 2m1-5 2 2m1-5 2 2"></path></svg>
+              <span>Tabla de talles</span>
+              <svg class="product-dialog__chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg>
+            </button>
+            <div class="product-dialog__size-guide-panel" id="size-guide-panel" data-size-guide-panel hidden>
+              <p>Tabla de talles próximamente.</p>
+            </div>
+          </div>
+
+          <div class="product-dialog__color-picker" role="group" aria-label="Color disponible">
+            <span class="product-dialog__label">Color <span data-selected-color>Negro</span></span>
+            <button class="product-dialog__swatch product-dialog__swatch--black" type="button" aria-label="Negro" aria-pressed="true"></button>
+          </div>
+
+          <button class="product-dialog__add" type="button" data-cart-add>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2l2.2 11.2a2 2 0 0 0 2 1.6h8.6a2 2 0 0 0 1.9-1.4L22 9H6M10 21h.01M18 21h.01"></path></svg>
+            <span>Agregar al carrito</span>
+          </button>
+          <p class="product-dialog__cart-feedback" data-cart-feedback role="status" aria-live="polite"></p>
+        </section>
+
+        <details class="product-dialog__care" data-product-care>
+          <summary class="product-dialog__care-title">Cuidados de la prenda</summary>
+          <div class="product-dialog__care-list">
+            <div class="product-dialog__care-item">
+              <span class="product-dialog__care-icon product-dialog__care-icon--wash" role="img" aria-label="Lavar hasta 30 grados"></span>
+              <span>Lavar en frío<br>(máx. 30 °C)</span>
+            </div>
+            <div class="product-dialog__care-item">
+              <span class="product-dialog__care-icon product-dialog__care-icon--bleach" role="img" aria-label="No usar lavandina"></span>
+              <span>No usar lavandina</span>
+            </div>
+            <div class="product-dialog__care-item">
+              <span class="product-dialog__care-icon product-dialog__care-icon--dryer" role="img" aria-label="No usar secadora"></span>
+              <span>No usar secadora</span>
+            </div>
+            <div class="product-dialog__care-item">
+              <span class="product-dialog__care-icon product-dialog__care-icon--iron" role="img" aria-label="Planchar a baja temperatura del revés"></span>
+              <span>Planchar a baja temperatura del revés</span>
+            </div>
+            <div class="product-dialog__care-item">
+              <span class="product-dialog__care-icon product-dialog__care-icon--hang" role="img" aria-label="Secar a la sombra y del revés"></span>
+              <span>Secar a la sombra y del revés</span>
+            </div>
+          </div>
+        </details>
       </div>
-      <span class="product-dialog__flower product-dialog__flower--top-left" aria-hidden="true">✿</span>
-      <span class="product-dialog__flower product-dialog__flower--top-right" aria-hidden="true">✿</span>
-      <span class="product-dialog__flower product-dialog__flower--bottom-left" aria-hidden="true">✿</span>
-      <span class="product-dialog__flower product-dialog__flower--bottom-right" aria-hidden="true">✿</span>
-      <button class="product-dialog__close" type="button" aria-label="Cerrar información">×</button>
-      <div class="product-dialog__image" role="img"></div>
-      <div class="product-dialog__details">
-        <h2 id="dialog-product-name" class="product-dialog__title"></h2>
-        <p class="product-dialog__price">$36.000</p>
-        <p class="product-dialog__availability"><span class="product-dialog__stock"></span> Disponible</p>
-        <p class="product-dialog__description"></p>
-        <div class="product-dialog__sizes" aria-label="Talles disponibles">
-          <span class="product-dialog__size-label">Talles</span><strong class="product-dialog__size">S</strong><strong class="product-dialog__size">M</strong><strong class="product-dialog__size">L</strong><strong class="product-dialog__size">XL</strong><strong class="product-dialog__size">XXL</strong>
-        </div>
-      </div>
-      <section class="product-dialog__care" aria-labelledby="care-title">
-        <h3 id="care-title" class="product-dialog__care-title">CUIDADOS DE LA PRENDA</h3>
-        <div class="product-dialog__care-list">
-          <div class="product-dialog__care-item">
-            <span class="product-dialog__care-icon product-dialog__care-icon--wash" role="img" aria-label="Lavar hasta 30 grados"></span>
-            <span>Lavar en frío<br>(máx. 30 °C)</span>
-          </div>
-          <div class="product-dialog__care-item">
-            <span class="product-dialog__care-icon product-dialog__care-icon--bleach" role="img" aria-label="No usar lavandina"></span>
-            <span>No usar<br>lavandina</span>
-          </div>
-          <div class="product-dialog__care-item">
-            <span class="product-dialog__care-icon product-dialog__care-icon--dryer" role="img" aria-label="No usar secadora"></span>
-            <span>No usar<br>secadora</span>
-          </div>
-          <div class="product-dialog__care-item">
-            <span class="product-dialog__care-icon product-dialog__care-icon--iron" role="img" aria-label="Planchar a baja temperatura del revés"></span>
-            <span>Planchar a baja temperatura<br>del revés</span>
-          </div>
-          <div class="product-dialog__care-item">
-            <span class="product-dialog__care-icon product-dialog__care-icon--hang" role="img" aria-label="Secar a la sombra y del revés"></span>
-            <span>Secar a la sombra<br>y del revés</span>
-          </div>
-        </div>
-      </section>
     </div>
   </dialog>
 
+  <div class="cart-drawer" data-cart-drawer aria-hidden="true">
+    <button class="cart-drawer__overlay" type="button" data-cart-close tabindex="-1" aria-label="Cerrar carrito"></button>
+    <aside class="cart-drawer__panel" role="dialog" aria-modal="true" aria-labelledby="cart-title" tabindex="-1">
+      <header class="cart-drawer__header">
+        <div class="cart-drawer__heading">
+          <span class="cart-drawer__brand">YUMEKAE DISTRICT</span>
+          <h2 class="cart-drawer__title" id="cart-title">Tu carrito <span data-cart-header-count>(0)</span></h2>
+        </div>
+        <button class="cart-drawer__close" type="button" data-cart-close aria-label="Cerrar carrito">×</button>
+        <span class="cart-drawer__announcement" data-cart-announcement role="status" aria-live="polite"></span>
+      </header>
+
+      <div class="cart-drawer__body">
+        <div class="cart-drawer__items" data-cart-items aria-live="polite"></div>
+        <section class="cart-drawer__coupon" aria-label="Cupón de descuento">
+          <div class="cart-drawer__coupon-heading"><span aria-hidden="true">◇</span><strong>¿Tenés un cupón?</strong></div>
+          <div class="cart-drawer__coupon-controls">
+            <input type="text" placeholder="Próximamente" disabled aria-label="Cupón de descuento próximamente">
+            <button type="button" disabled>Aplicar</button>
+          </div>
+        </section>
+        <section class="cart-drawer__shipping" aria-label="Envío">
+          <span class="cart-drawer__shipping-icon" aria-hidden="true">⌖</span>
+          <div><strong>Envío</strong><p>Envío pendiente de calcular</p></div>
+        </section>
+      </div>
+
+      <footer class="cart-drawer__summary">
+        <div class="cart-drawer__subtotal"><span>Subtotal</span><strong data-cart-subtotal>$0</strong></div>
+        <div class="cart-drawer__total"><span>Total parcial</span><strong data-cart-total>$0</strong></div>
+        <p class="cart-drawer__shipping-note">El importe no incluye el costo de envío.</p>
+        <button class="cart-drawer__checkout" type="button" disabled>Finalizar compra <span aria-hidden="true">→</span></button>
+        <p class="cart-drawer__checkout-note">Finalización de compra próximamente</p>
+      </footer>
+    </aside>
+  </div>
+
   <footer class="site-footer">
-    <div class="site-footer__socials">
+    <picture class="campaign-banner">
+      <source media="(min-width: 901px)" srcset="assets/footer-escritorio.png">
+      <img class="campaign-banner__image" src="assets/footer.png" alt="Yumekae District, A Place of Your Own: cerezos en flor bajo una luna roja, con un torii y una pagoda">
+    </picture>
+    <div class="site-footer__content">
+      <div class="site-footer__socials">
       <a class="site-footer__social-link" href="#" aria-label="Instagram">
         <svg class="site-footer__social-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><circle class="site-footer__icon-fill" cx="17.6" cy="6.8" r="1"></circle></svg>
       </a>
@@ -135,41 +205,14 @@
       <a class="site-footer__social-link" href="#" aria-label="YouTube">
         <svg class="site-footer__social-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 8.2a2.5 2.5 0 0 0-1.8-1.8C17.6 6 12 6 12 6s-5.6 0-7.2.4A2.5 2.5 0 0 0 3 8.2a25 25 0 0 0 0 7.6 2.5 2.5 0 0 0 1.8 1.8C6.4 18 12 18 12 18s5.6 0 7.2-.4a2.5 2.5 0 0 0 1.8-1.8 25 25 0 0 0 0-7.6Z"></path><path d="m10 9 5 3-5 3V9Z"></path></svg>
       </a>
+      </div>
+      <div class="site-footer__mark">夢帰</div>
     </div>
-    <div class="site-footer__mark">夢帰</div>
   </footer>
-  <script>
-    const carousel = document.querySelector('[data-carousel-track]');
-    document.querySelector('.product-carousel__control--previous').addEventListener('click', () => carousel.scrollBy({ left: -carousel.clientWidth * 0.8, behavior: 'smooth' }));
-    document.querySelector('.product-carousel__control--next').addEventListener('click', () => carousel.scrollBy({ left: carousel.clientWidth * 0.8, behavior: 'smooth' }));
-
-    const productInfo = {
-      samurai: { name: 'SAMURAI SOUL', image: 'product-dialog__image--samurai', description: 'Remera negra con arte inspirado en el espíritu samurái y los cerezos en flor.' },
-      kitsune: { name: 'KITSUNE SPIRIT', image: 'product-dialog__image--kitsune', description: 'Remera negra con una ilustración de kitsune, símbolo de misterio y transformación.' },
-      dragon: { name: 'DRAGON BLOOD', image: 'product-dialog__image--dragon', description: 'Remera negra con un dragón japonés entre flores de cerezo.' },
-      neko: { name: 'NEKO LEGEND', image: 'product-dialog__image--neko', description: 'Remera negra con un gato bajo la luna, junto a un torii y cerezos.' }
-    };
-    const productDialog = document.querySelector('.product-dialog');
-    const dialogImage = document.querySelector('.product-dialog__image');
-    document.querySelectorAll('.product-card__info').forEach(button => {
-      button.addEventListener('click', () => {
-        const product = productInfo[button.dataset.product];
-        document.querySelector('#dialog-product-name').textContent = product.name;
-        document.querySelector('.product-dialog__description').textContent = product.description;
-        dialogImage.className = `product-dialog__image ${product.image}`;
-        dialogImage.setAttribute('aria-label', `Diseño ${product.name}`);
-        productDialog.showModal();
-      });
-    });
-    document.querySelector('.product-dialog__close').addEventListener('click', () => productDialog.close());
-    productDialog.addEventListener('click', event => {
-      if (event.target === productDialog) productDialog.close();
-    });
-  </script>
+  <script src="js/catalog.js" defer></script>
+  <script src="js/cart-state.js" defer></script>
+  <script src="js/cart-drawer.js" defer></script>
+  <script src="js/main.js" defer></script>
 </body>
 </html>
-
-
-
-
 
